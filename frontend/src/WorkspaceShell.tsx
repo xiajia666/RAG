@@ -41,7 +41,7 @@ export default function WorkspaceShell() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden" style={{ background: 'var(--color-bg)' }}>
+    <div className="workspace-shell flex h-screen overflow-hidden" style={{ background: 'var(--color-bg)' }}>
       <Sidebar current={currentPage} onNavigate={navigate} collapsed={collapsed} onToggle={() => setCollapsed(value => !value)} username={user?.nickname || user?.username || ''} role={user?.role || 'user'} onLogout={logout} />
       <main className="flex-1 flex flex-col overflow-hidden" style={{ background: 'var(--color-bg)' }}>
         <header className="flex items-center justify-between px-6 py-3 shrink-0" style={{ borderBottom: '1px solid var(--color-border)', background: 'var(--color-surface)', minHeight: 52 }}>
