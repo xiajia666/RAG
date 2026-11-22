@@ -88,3 +88,34 @@ input, textarea, select {
 .workspace-shell select:focus-visible,
 .workspace-shell textarea:focus-visible { outline: 2px solid rgba(32,189,167,.55); outline-offset: 2px; }
 .workspace-shell header { box-shadow: none; }
+.workspace-theme-toggle { color: var(--color-text-2); background: var(--color-surface); border: 1px solid var(--color-border); cursor: pointer; transition: background .16s ease, border-color .16s ease, color .16s ease; }
+.workspace-theme-toggle:hover { color: var(--color-cyan); border-color: var(--color-border-md); background: var(--color-surface-2); }
+
+.workspace-shell[data-theme='dark'],
+body[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #111416;
+  --color-surface: #191d20;
+  --color-surface-2: #202528;
+  --color-surface-3: #2b3134;
+  --color-border: #2b3134;
+  --color-border-md: #3a4245;
+  --color-border-strong: #4a5458;
+  --color-cyan: #35c8b1;
+  --color-cyan-bright: #55d9c3;
+  --color-cyan-dim: rgba(53,200,177,.13);
+  --color-cyan-glow: rgba(53,200,177,.2);
+  --color-blue-dim: rgba(59,130,246,.18);
+  --color-violet-dim: rgba(139,92,246,.18);
+  --color-amber-dim: rgba(245,158,11,.18);
+  --color-red-dim: rgba(239,68,68,.17);
+  --color-green-dim: rgba(34,197,94,.16);
+  --color-text: #ecefee;
+  --color-text-2: #b2b9b7;
+  --color-text-3: #858e8b;
+  --color-text-inv: #101614;
+}
+.workspace-shell[data-theme='dark'] input,
+.workspace-shell[data-theme='dark'] textarea,
+.workspace-shell[data-theme='dark'] select { color-scheme: dark; }
+.workspace-shell[data-theme='dark'] .workspace-theme-toggle { color: var(--color-text-2); }
