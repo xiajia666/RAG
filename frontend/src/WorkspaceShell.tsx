@@ -40,7 +40,7 @@ export default function WorkspaceShell() {
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden md:block text-sm" style={{ color: 'var(--color-text-3)' }}>{user?.username}</div>
-            <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: 'var(--color-violet-dim)', color: 'var(--color-violet)', border: '1px solid rgba(139,92,246,0.25)' }}>{(user?.nickname || user?.username || 'U').slice(0, 1).toUpperCase()}</div>
+            <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: 'var(--color-cyan-dim)', color: 'var(--color-cyan)', border: '1px solid rgba(22,143,128,0.2)' }}>{(user?.nickname || user?.username || 'U').slice(0, 1).toUpperCase()}</div>
           </div>
         </header>
         <div className="flex-1 flex overflow-hidden">{renderPage()}</div>

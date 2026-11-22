@@ -111,7 +111,7 @@ export default function Sidebar({ current, onNavigate, collapsed, onToggle, user
       {/* User */}
       <div className="px-3 py-3" style={{ borderTop: '1px solid var(--color-border)' }}>
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-bold" style={{ background: 'var(--color-violet-dim)', color: 'var(--color-violet)', border: '1px solid rgba(139,92,246,0.25)' }}>{username.slice(0, 1).toUpperCase() || 'U'}</div>
+          <div className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-bold" style={{ background: 'var(--color-cyan-dim)', color: 'var(--color-cyan)', border: '1px solid rgba(22,143,128,0.2)' }}>{username.slice(0, 1).toUpperCase() || 'U'}</div>
           {!collapsed && (
             <div className="min-w-0 flex-1">
               <div className="text-sm font-medium truncate" style={{ lineHeight: 1.3 }}>{username}</div>
