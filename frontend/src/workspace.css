@@ -8,18 +8,18 @@
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --color-bg: #f6f8f8;
+  --color-bg: #f7f8f8;
   --color-surface: #ffffff;
   --color-surface-2: #f7f9f9;
   --color-surface-3: #eef2f1;
-  --color-border: #e7eceb;
-  --color-border-md: #d9e1df;
-  --color-border-strong: #c8d3d0;
+  --color-border: #e8e9ed;
+  --color-border-md: #d9dcdf;
+  --color-border-strong: #c7cbcf;
 
-  --color-cyan: #168f80;
-  --color-cyan-bright: #20a995;
-  --color-cyan-dim: rgba(22,143,128,0.09);
-  --color-cyan-glow: rgba(22,143,128,0.16);
+  --color-cyan: #159f8e;
+  --color-cyan-bright: #20bda7;
+  --color-cyan-dim: rgba(32,189,167,0.09);
+  --color-cyan-glow: rgba(32,189,167,0.16);
 
   --color-blue: #3b82f6;
   --color-blue-dim: rgba(59,130,246,0.12);
@@ -32,9 +32,9 @@
   --color-green: #22c55e;
   --color-green-dim: rgba(34,197,94,0.1);
 
-  --color-text: #202724;
-  --color-text-2: #626d69;
-  --color-text-3: #858e8a;
+  --color-text: #25262a;
+  --color-text-2: #64666c;
+  --color-text-3: #898b92;
   --color-text-inv: #ffffff;
 }
 
@@ -77,3 +77,45 @@ input, textarea, select {
 
 .animate-fade-in { animation: fadeIn 0.25s ease forwards; }
 .animate-slide-right { animation: slideRight 0.2s ease forwards; }
+
+/* Keep the workspace on the same quiet, compact visual system as login. */
+.workspace-shell .rounded-xl,
+.workspace-shell .rounded-2xl { border-radius: 8px !important; }
+.workspace-shell .rounded-lg { border-radius: 6px !important; }
+.workspace-shell button { font-family: var(--font-body); }
+.workspace-shell button:focus-visible,
+.workspace-shell input:focus-visible,
+.workspace-shell select:focus-visible,
+.workspace-shell textarea:focus-visible { outline: 2px solid rgba(32,189,167,.55); outline-offset: 2px; }
+.workspace-shell header { box-shadow: none; }
+.workspace-theme-toggle { color: var(--color-text-2); background: var(--color-surface); border: 1px solid var(--color-border); cursor: pointer; transition: background .16s ease, border-color .16s ease, color .16s ease; }
+.workspace-theme-toggle:hover { color: var(--color-cyan); border-color: var(--color-border-md); background: var(--color-surface-2); }
+
+.workspace-shell[data-theme='dark'],
+body[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #111416;
+  --color-surface: #191d20;
+  --color-surface-2: #202528;
+  --color-surface-3: #2b3134;
+  --color-border: #2b3134;
+  --color-border-md: #3a4245;
+  --color-border-strong: #4a5458;
+  --color-cyan: #35c8b1;
+  --color-cyan-bright: #55d9c3;
+  --color-cyan-dim: rgba(53,200,177,.13);
+  --color-cyan-glow: rgba(53,200,177,.2);
+  --color-blue-dim: rgba(59,130,246,.18);
+  --color-violet-dim: rgba(139,92,246,.18);
+  --color-amber-dim: rgba(245,158,11,.18);
+  --color-red-dim: rgba(239,68,68,.17);
+  --color-green-dim: rgba(34,197,94,.16);
+  --color-text: #ecefee;
+  --color-text-2: #b2b9b7;
+  --color-text-3: #858e8b;
+  --color-text-inv: #101614;
+}
+.workspace-shell[data-theme='dark'] input,
+.workspace-shell[data-theme='dark'] textarea,
+.workspace-shell[data-theme='dark'] select { color-scheme: dark; }
+.workspace-shell[data-theme='dark'] .workspace-theme-toggle { color: var(--color-text-2); }
