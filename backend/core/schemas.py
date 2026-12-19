@@ -61,8 +61,8 @@ class DocumentParseRequest(BaseModel):
 
 class TestsetGenerateRequest(BaseModel):
     document_ids: list[str]
-    test_size: int = 10
-    distributions: Optional[dict] = None
+    test_size: int = Field(default=10, ge=1, le=50)
+    distributions: Optional[dict[str, float]] = None
 
 
 class InviteRequest(BaseModel):

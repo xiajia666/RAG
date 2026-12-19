@@ -49,7 +49,13 @@ def generate_document_testset(
             full = document_service.get_document_full_text(tenant_id, doc["id"])
         except document_service.DocumentIngestionError as exc:
             raise TestsetGenerationError(f"《{doc.get('filename', '')}》读取失败：{exc}", exc.status_code) from exc
-        entries.append({"filename": doc.get("filename", ""), "text": full["text"]})
+        entries.append(
+            {
+                "doc_id": doc["id"],
+                "filename": doc.get("filename", ""),
+                "text": full["text"],
+            }
+        )
 
     try:
         return _load_ragas()(

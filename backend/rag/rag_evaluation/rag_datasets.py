@@ -1,14 +1,6 @@
-"""基于 Ragas 内置 Query Synthesizer 生成问答测试集。
-
-当前支持三种 Ragas 内置问题类型和一种自定义问题类型：
-
-* ``single_hop_specific``：单跳具体
-* ``multi_hop_specific``：多跳具体
-* ``multi_hop_abstract``：多跳抽象
-* ``unanswerable``：不可回答（自定义 Query Synthesizer）
+"""基于 Ragas Query Synthesizer 生成十种类型的问答测试集。
 
 ``distributions`` 中的值可以传数量或权重，生成前会统一归一化。
-接口可以提前传入全部十种业务问题类型；尚未实现的六种类型会暂时忽略。
 """
 from __future__ import annotations
 
@@ -32,8 +24,8 @@ def _build_chunks(documents: t.List[t.Dict[str, str]]) -> t.List[Document]:
     chunks: t.List[Document] = []
     for document in documents:
         metadata = {
-            "filename": document.get("filename", ""),
             "doc_id": document.get("doc_id", ""),
+            "filename": document.get("filename", ""),
         }
         chunks.extend(
             Document(page_content=text, metadata=dict(metadata))
@@ -53,7 +45,7 @@ def generate_testset(
     Args:
         documents: ``[{"filename": str, "text": str}, ...]``。
         test_size: 期望生成的问题数量。
-        distributions: 十种业务问题类型的数量或权重；当前只使用四个已支持类型。
+        distributions: 十种业务问题类型的数量或权重。
     """
     documents = [document for document in documents if document.get("text", "").strip()]
     if not documents:

@@ -35,11 +35,10 @@ EVALUATION_TYPE_BY_NAME = {
 QUESTION_TYPE_LABELS = {
     evaluation_type.name: evaluation_type.label for evaluation_type in EVALUATION_TYPES
 }
-IMPLEMENTED_EVALUATION_TYPES: t.Tuple[EvaluationTypeDefinition, ...] = (
-    SINGLE_HOP_SPECIFIC,
-    MULTI_HOP_ABSTRACT,
-    MULTI_HOP_SPECIFIC,
-    UNANSWERABLE,
+IMPLEMENTED_EVALUATION_TYPES: t.Tuple[EvaluationTypeDefinition, ...] = tuple(
+    evaluation_type
+    for evaluation_type in EVALUATION_TYPES
+    if evaluation_type.implemented
 )
 SUPPORTED_QUERY_TYPES = tuple(
     evaluation_type.name for evaluation_type in IMPLEMENTED_EVALUATION_TYPES
@@ -54,7 +53,7 @@ DEFAULT_DISTRIBUTIONS = {
 def normalise_distribution_weights(
     distributions: t.Optional[t.Dict[str, float]],
 ) -> t.Dict[str, float]:
-    """接收十种类型的参数，只归一化当前已经实现的类型。"""
+    """接收十种类型的数量或权重，并归一化为 Ragas 所需的比例。"""
     raw = dict(distributions or DEFAULT_DISTRIBUTIONS)
     if not raw:
         raw = dict(DEFAULT_DISTRIBUTIONS)

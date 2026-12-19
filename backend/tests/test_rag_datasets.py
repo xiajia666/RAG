@@ -103,14 +103,15 @@ class _FakeTestsetGenerator:
 
     def generate_with_chunks(self, **kwargs):
         type(self).last_call = kwargs
+        query_distribution = kwargs["query_distribution"]
         rows = [
             {
-                "user_input": f"question-{synthesizer.name}",
-                "reference": f"answer-{synthesizer.name}",
+                "user_input": f"question-{query_distribution[index % len(query_distribution)][0].name}",
+                "reference": f"answer-{query_distribution[index % len(query_distribution)][0].name}",
                 "reference_contexts": ["context"],
-                "synthesizer_name": synthesizer.name,
+                "synthesizer_name": query_distribution[index % len(query_distribution)][0].name,
             }
-            for synthesizer, _weight in kwargs["query_distribution"]
+            for index in range(kwargs["testset_size"])
         ]
         return _FakeTestset(rows)
 
@@ -202,7 +203,7 @@ class DistributionTests(unittest.TestCase):
             },
         )
 
-    def test_pending_types_are_accepted_but_ignored(self):
+    def test_all_registered_types_are_normalised(self):
         weights = evaluation_types.normalise_distribution_weights(
             {
                 "single_hop_specific": 1,
@@ -218,14 +219,8 @@ class DistributionTests(unittest.TestCase):
             }
         )
 
-        self.assertEqual(
-            weights,
-            {
-                "single_hop_specific": 0.25,
-                "multi_hop_specific": 0.25,
-                "multi_hop_abstract": 0.5,
-            },
-        )
+        self.assertEqual(set(weights), set(evaluation_types.SUPPORTED_QUERY_TYPES) - {"unanswerable"})
+        self.assertAlmostEqual(sum(weights.values()), 1.0)
 
     def test_unanswerable_type_is_normalised_with_builtin_types(self):
         weights = evaluation_types.normalise_distribution_weights(
@@ -249,20 +244,16 @@ class DistributionTests(unittest.TestCase):
                 {"single_hop_specific": 1, "unknown_type": 1}
             )
 
-    def test_at_least_one_implemented_type_must_be_requested(self):
+    def test_at_least_one_type_must_be_requested(self):
         with self.assertRaisesRegex(ValueError, "已实现问题类型"):
-            evaluation_types.normalise_distribution_weights({"factual": 1})
+            evaluation_types.normalise_distribution_weights({name: 0 for name in evaluation_types.SUPPORTED_QUERY_TYPES})
 
-    def test_query_distribution_uses_the_three_builtin_synthesizers(self):
+    def test_query_distribution_uses_all_enabled_synthesizers(self):
         distribution = evaluation_types.build_query_distribution(_FakeLLM(), None)
 
         self.assertEqual(
-            [type(synthesizer) for synthesizer, _weight in distribution],
-            [_SingleHopSpecific, _MultiHopAbstract, _MultiHopSpecific],
-        )
-        self.assertEqual(
-            [synthesizer.name for synthesizer, _weight in distribution],
-            ["single_hop_specific", "multi_hop_abstract", "multi_hop_specific"],
+            {synthesizer.name for synthesizer, _weight in distribution},
+            set(evaluation_types.DEFAULT_DISTRIBUTIONS),
         )
 
     def test_query_distribution_builds_custom_unanswerable_synthesizer(self):
@@ -310,7 +301,7 @@ class GenerationTests(unittest.TestCase):
     def test_generation_keeps_the_existing_response_contract(self):
         result = rag_datasets.generate_testset(
             documents=[{"filename": "guide.md", "text": "document text"}],
-            test_size=3,
+            test_size=10,
             distributions={
                 "single_hop_specific": 1,
                 "multi_hop_specific": 1,
@@ -325,13 +316,19 @@ class GenerationTests(unittest.TestCase):
             },
         )
 
-        self.assertEqual(result["total"], 3)
+        self.assertEqual(result["total"], 10)
         self.assertEqual(
             {row["question_type"] for row in result["testset"]},
             {
                 "single_hop_specific",
+                "single_hop_abstract",
                 "multi_hop_specific",
                 "multi_hop_abstract",
+                "factual",
+                "conditional_constraint",
+                "comparative",
+                "conditional_reasoning",
+                "cross_document",
             },
         )
         self.assertEqual(
@@ -344,7 +341,7 @@ class GenerationTests(unittest.TestCase):
                 "contexts",
             },
         )
-        self.assertEqual(_FakeTestsetGenerator.last_call["testset_size"], 3)
+        self.assertEqual(_FakeTestsetGenerator.last_call["testset_size"], 10)
 
     def test_generation_supports_custom_unanswerable_type(self):
         result = rag_datasets.generate_testset(
